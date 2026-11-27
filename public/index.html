@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover famous local food shops and the dishes to try, by country and city.">
+  <title>Food Finder</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M4 15h16M6 19h12a2 2 0 0 0 2-2v-2H4v2a2 2 0 0 0 2 2z"/></svg>
+        </span>
+        Food Finder
+      </a>
+      <a class="nav-link" href="/admin">Admin</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Find the dishes a city is famous for.</h1>
+      <p>Pick a country and city to see local favourites, what to order, and how far each spot is from you.</p>
+    </section>
+
+    <section class="panel" aria-label="Filters">
+      <div class="filters">
+        <div class="field">
+          <label for="country">Country</label>
+          <div id="country-combo"></div>
+        </div>
+        <div class="field">
+          <label for="city">City</label>
+          <div id="city-combo"></div>
+        </div>
+        <button id="locate" disabled title="Sort shops by distance from you">
+          <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
+          Sort by distance
+        </button>
+      </div>
+      <div class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+        <input id="search" type="search" placeholder="Search by shop or dish, e.g. samosa" aria-label="Search shops by name or dish" autocomplete="off" disabled>
+      </div>
+    </section>
+
+    <div class="results-head">
+      <h2 id="heading"></h2>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+    </div>
+    <div id="results" class="grid"></div>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

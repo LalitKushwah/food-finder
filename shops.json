@@ -1,0 +1,1029 @@
+{
+  "shops": [
+    {
+      "id": 1,
+      "name": "Prasiddha Kachori Bhandar",
+      "country": "India",
+      "city": "Indore",
+      "address": "Itwariya Bazar",
+      "lat": null,
+      "lng": null,
+      "description": "Famous for Bam Kachori. Cash only.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 1,
+          "name": "Bam Kachori",
+          "description": "The famous one",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Ravi Alpahar",
+      "country": "India",
+      "city": "Indore",
+      "address": "Saket Corner",
+      "lat": null,
+      "lng": null,
+      "description": "Great for breakfast.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 2,
+          "name": "Aloo Kachori",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 3,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Jhannat Kachori",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 4,
+          "name": "Kachori",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Kachori Corner",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 5,
+          "name": "Kachori",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Lal Balti",
+      "country": "India",
+      "city": "Indore",
+      "address": "Rambagh",
+      "lat": 22.7250173,
+      "lng": 75.8578451,
+      "description": "Original spot; some say overrated nowadays.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 6,
+          "name": "Kachori",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "Annapurna Sweets",
+      "country": "India",
+      "city": "Indore",
+      "address": "Maalganj Square",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 7,
+          "name": "Matar Kachori",
+          "description": "Also called Chhod Kachori",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Samosa Corner",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 8,
+          "name": "Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Gelda Chaat House",
+      "country": "India",
+      "city": "Indore",
+      "address": "Dawa Bazar",
+      "lat": 22.7126654,
+      "lng": 75.8783473,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 9,
+          "name": "Samosa",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 10,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "name": "AMB",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 11,
+          "name": "Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "name": "Mausa Jalebi",
+      "country": "India",
+      "city": "Indore",
+      "address": "Kalani Nagar",
+      "lat": 22.723959,
+      "lng": 75.8243497,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 12,
+          "name": "Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "name": "Guru Sagar Sweets",
+      "country": "India",
+      "city": "Indore",
+      "address": "Gorakund",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 13,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "name": "Dev Narayan",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 14,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Prasiddh Jalebi Bhandar",
+      "country": "India",
+      "city": "Indore",
+      "address": "Gumasta Nagar",
+      "lat": 22.6950806,
+      "lng": 75.8273846,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 15,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 16,
+          "name": "Jalebi",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "name": "Sharma Sweets",
+      "country": "India",
+      "city": "Indore",
+      "address": "Vijay Nagar",
+      "lat": 22.6948381,
+      "lng": 75.8539948,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 17,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Madhuram Sweets",
+      "country": "India",
+      "city": "Indore",
+      "address": "56 Dukan",
+      "lat": null,
+      "lng": null,
+      "description": "Also a good Nagori Shikanji alternative.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 18,
+          "name": "Poha",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 19,
+          "name": "Shikanji",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Head Saab Ke Pohe",
+      "country": "India",
+      "city": "Indore",
+      "address": "Opposite Greater Kailash Hospital",
+      "lat": 22.7251265,
+      "lng": 75.8894677,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 20,
+          "name": "Usal Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "name": "Saini Usal Poha",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 21,
+          "name": "Usal Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "name": "Raj Alpahar",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 22,
+          "name": "Usal Poha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "name": "Natraj",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 23,
+          "name": "Hot Dog",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 24,
+          "name": "Pani Puri",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "name": "Lala Chaat Bhandar",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 25,
+          "name": "Hot Dog",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "name": "Johnny Hotdog",
+      "country": "India",
+      "city": "Indore",
+      "address": "56 Dukan",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 26,
+          "name": "Hot Dog",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Rajhans",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 27,
+          "name": "Dal Bafle",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "name": "Rajkamal",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 28,
+          "name": "Dal Bafle",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Neelkanth",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": 22.7740543,
+      "lng": 75.8875647,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 29,
+          "name": "Dal Bafle",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Apna Sweets",
+      "country": "India",
+      "city": "Indore",
+      "address": "Annapurna branch",
+      "lat": 22.694837,
+      "lng": 75.8388497,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 30,
+          "name": "Dal Bafle",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 31,
+          "name": "Pani Puri",
+          "description": "Annapurna branch",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "name": "Sawariya Khichdi",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 32,
+          "name": "Sabudana Khichdi",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "name": "Sharma Ji",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa, near the jalebi stall",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 33,
+          "name": "Chole Tikiya",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "name": "Sangam Chaat",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa, next to Samosa Corner",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 34,
+          "name": "Pani Puri",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "name": "High Court Chaat Lane",
+      "country": "India",
+      "city": "Indore",
+      "address": "Lane near High Court",
+      "lat": null,
+      "lng": null,
+      "description": "Street stalls.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 35,
+          "name": "Dahi Puri",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 36,
+          "name": "Khasta Chaat",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "name": "Janjeerwala Chouraha Pani Puri",
+      "country": "India",
+      "city": "Indore",
+      "address": "Janjeerwala Chouraha",
+      "lat": null,
+      "lng": null,
+      "description": "Serves hot pani puri.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 37,
+          "name": "Garam Pani Puri",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "name": "Nagori Shikanji",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "Best of the lot. Go early (by 3-4 pm) and carry cash.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 38,
+          "name": "Shikanji",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "name": "JMB",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": 22.727255,
+      "lng": 75.8945618,
+      "description": "Backup if Nagori is closed.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 39,
+          "name": "Shikanji",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "name": "Sapna Sandwich",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "OG sandwich spot.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 40,
+          "name": "Sandwich",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "name": "Ajanta Sandwich",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "OG sandwich spot.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 41,
+          "name": "Sandwich",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "name": "Sawariya Sandwich",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "OG sandwich spot.",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 42,
+          "name": "Sandwich",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "name": "Tinku's",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": 22.6931453,
+      "lng": 75.8671295,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 43,
+          "name": "Cold Coffee",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "name": "Joshi Dahi Bada House",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 44,
+          "name": "Dahi Bade",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "name": "Bhutte Ka Kees Stall",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 45,
+          "name": "Bhutte Ka Kees",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "name": "Coconut Crush Stall (Navin)",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 46,
+          "name": "Coconut Crush",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "name": "Garadu Stall",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sarafa",
+      "lat": 22.7178947,
+      "lng": 75.8518582,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 47,
+          "name": "Garadu",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "name": "Jain Garadu",
+      "country": "India",
+      "city": "Indore",
+      "address": "Krishnapura Pul",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 48,
+          "name": "Garadu",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "name": "Perfect Bakery",
+      "country": "India",
+      "city": "Indore",
+      "address": "Vijay Nagar",
+      "lat": 22.6948381,
+      "lng": 75.8539948,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 49,
+          "name": "Baked Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "name": "Lucky Bakery",
+      "country": "India",
+      "city": "Indore",
+      "address": "Sudama Nagar",
+      "lat": 22.6883222,
+      "lng": 75.8321475,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 50,
+          "name": "Baked Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "name": "Parag Bakery",
+      "country": "India",
+      "city": "Indore",
+      "address": "Several branches",
+      "lat": 22.6855133,
+      "lng": 75.8293036,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 51,
+          "name": "Baked Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "name": "Sanchi Point",
+      "country": "India",
+      "city": "Indore",
+      "address": "Abhay Prashal",
+      "lat": 22.7252579,
+      "lng": 75.8778618,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 52,
+          "name": "Baked Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "name": "Namo Sandwich",
+      "country": "India",
+      "city": "Indore",
+      "address": "Gumasta Nagar",
+      "lat": 22.6950806,
+      "lng": 75.8273846,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 53,
+          "name": "Baked Samosa",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "name": "Bhanwarilal",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 54,
+          "name": "Bengali Sweets",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 55,
+          "name": "Sangam Barfi",
+          "description": "",
+          "price": ""
+        },
+        {
+          "id": 56,
+          "name": "Makhan Bada",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "name": "Babuseth Pedewale",
+      "country": "India",
+      "city": "Indore",
+      "address": "Itwariya",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 57,
+          "name": "Makhan Bada",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 49,
+      "name": "Sheetal Gajak",
+      "country": "India",
+      "city": "Indore",
+      "address": "Rajani Bhavan",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 58,
+          "name": "Gajak",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 50,
+      "name": "Chhota Sarafa Shahi Paratha",
+      "country": "India",
+      "city": "Indore",
+      "address": "Chhota Sarafa",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 59,
+          "name": "Shahi Paratha",
+          "description": "",
+          "price": ""
+        }
+      ]
+    },
+    {
+      "id": 51,
+      "name": "Vijay Chaat Bhandar",
+      "country": "India",
+      "city": "Indore",
+      "address": "",
+      "lat": null,
+      "lng": null,
+      "description": "",
+      "created_at": "2026-11-27 15:57:46",
+      "dishes": [
+        {
+          "id": 60,
+          "name": "Khopra Patties",
+          "description": "",
+          "price": ""
+        }
+      ]
+    }
+  ],
+  "next_shop_id": 52,
+  "next_dish_id": 61
+}

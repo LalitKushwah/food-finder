@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Food Finder · Admin</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/admin">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="icon" viewBox="0 0 24 24"><path d="M3 11h18M5 11a7 7 0 0 1 14 0M4 15h16M6 19h12a2 2 0 0 0 2-2v-2H4v2a2 2 0 0 0 2 2z"/></svg>
+        </span>
+        Food Finder <small>Admin</small>
+      </a>
+      <a class="nav-link" href="/">View public site →</a>
+    </div>
+  </header>
+
+  <main class="wrap admin-layout">
+    <form id="form" class="card form-card" autocomplete="off">
+      <h2 id="form-title">Add a shop</h2>
+      <div class="fieldset">
+        <label>Shop name <input id="name" required maxlength="120" placeholder="e.g. Nagori Shikanji"></label>
+        <div class="two">
+          <label>Country <input id="country" required maxlength="80" list="countries" placeholder="India"></label>
+          <label>City <input id="city" required maxlength="80" list="cities" placeholder="Indore"></label>
+        </div>
+        <datalist id="countries"></datalist>
+        <datalist id="cities"></datalist>
+        <label>Address / area <input id="address" maxlength="250" placeholder="Street or neighbourhood"></label>
+        <div class="two">
+          <label>Latitude <input id="lat" type="number" step="any" min="-90" max="90" placeholder="22.7196"></label>
+          <label>Longitude <input id="lng" type="number" step="any" min="-180" max="180" placeholder="75.8577"></label>
+        </div>
+        <label>Notes <textarea id="description" rows="2" maxlength="1000" placeholder="Opening hours, cash only, tips…"></textarea></label>
+      </div>
+
+      <div class="section-label">
+        <h3>Dishes</h3>
+        <button type="button" id="add-dish" class="small">+ Add dish</button>
+      </div>
+      <div id="dishes"></div>
+
+      <div id="error" class="error" role="alert"></div>
+      <div class="actions">
+        <button type="submit" class="primary" id="save">Save shop</button>
+        <button type="button" id="cancel" hidden>Cancel</button>
+      </div>
+    </form>
+
+    <section>
+      <div class="list-head">
+        <h2>Registered shops</h2>
+        <span id="count" class="badge">0</span>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/admin.js"></script>
+</body>
+</html>
