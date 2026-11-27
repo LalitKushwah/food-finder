@@ -1,0 +1,48 @@
+.gitignore
+  s_4931cf8dea0da2::t_ebaafc04f30936 1-6
+  s_4931cf8dea0da2::t_da1f5a9f394d64 7-8
+server.py
+  s_4931cf8dea0da2::t_ebaafc04f30936 229-230
+  s_4931cf8dea0da2::t_931cc931804a1f 8-228,231-353
+  s_4931cf8dea0da2::t_a70b0a5307a34a 5-7
+README.md
+  s_4931cf8dea0da2::t_da1f5a9f394d64 6-12,19-23
+  s_4931cf8dea0da2::t_8573bbcc5c3447 3-4,18
+  s_4931cf8dea0da2::t_4e3659b8442f6a 1-2,5,13-17
+requirements.txt
+  s_4931cf8dea0da2::t_da1f5a9f394d64 1-2
+geocode-cache.json
+  s_1e7b97cbe20f52::t_512366a8f1a342 1-129
+geocode.py
+  s_4931cf8dea0da2::t_08677c5401bdc5 1-102
+public/app.js
+  s_4931cf8dea0da2::t_11652b34a70a9f 1-411
+seed.py
+  s_4931cf8dea0da2::t_81f0c0d8376647 1-78
+shops.json
+  s_4931cf8dea0da2::t_6cd8510cc74cf6 1-1029
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "1c4ae3aa8250ffdc1ebf94666d69b5fe75e878de",
+  "prompts": {},
+  "sessions": {
+    "s_1e7b97cbe20f52": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "62ea435c-1100-4c8a-b39b-2a2002ab065d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "LalitKushwah <lalit.kushwah@deliveryhero.com>"
+    },
+    "s_4931cf8dea0da2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "66810784-6cba-4b97-8c9a-9408e1ec3f03",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "LalitKushwah <lalit.kushwah@deliveryhero.com>"
+    }
+  }
+}
