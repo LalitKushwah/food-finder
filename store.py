@@ -49,6 +49,8 @@ class Store:
             data = {}
             self.mtime = None
         data.setdefault("shops", [])
+        for shop in data["shops"]:
+            shop.setdefault("area", "")  # files written before areas existed
         max_shop = max((s["id"] for s in data["shops"]), default=0)
         max_dish = max((d["id"] for s in data["shops"] for d in s["dishes"]), default=0)
         data["next_shop_id"] = max(data.get("next_shop_id", 1), max_shop + 1)
@@ -144,6 +146,7 @@ class Store:
             "country": s["country"],
             "city": s["city"],
             "address": s["address"],
+            "area": s.get("area", ""),
             "lat": s["lat"],
             "lng": s["lng"],
             "description": s["description"],
@@ -176,7 +179,7 @@ class Store:
             shop = next((x for x in self.data["shops"] if x["id"] == shop_id), None)
             if shop is None:
                 return None
-            for k in ("name", "country", "city", "address", "lat", "lng", "description"):
+            for k in ("name", "country", "city", "address", "area", "lat", "lng", "description"):
                 shop[k] = s[k]
             shop["dishes"] = self._new_dishes(s["dishes"])
             self._commit()

@@ -115,6 +115,7 @@ class ShopIn(BaseModel):
     country: str = Field("", validate_default=True)
     city: str = Field("", validate_default=True)
     address: str = Field("", validate_default=True)
+    area: str = Field("", validate_default=True)
     description: str = Field("", validate_default=True)
     lat: float | None = None
     lng: float | None = None
@@ -139,6 +140,11 @@ class ShopIn(BaseModel):
     @classmethod
     def _address(cls, v):
         return clean_text(v, "Address", max_len=250)
+
+    @field_validator("area", mode="before")
+    @classmethod
+    def _area(cls, v):
+        return clean_text(v, "Area", max_len=80)
 
     @field_validator("description", mode="before")
     @classmethod

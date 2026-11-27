@@ -4,6 +4,22 @@ import store as store_mod
 COUNTRY = "India"
 CITY = "Indore"
 
+# Free-text addresses that should be grouped under a cleaner area name ("" = no area).
+AREA_ALIASES = {
+    "Itwariya": "Itwariya Bazar",
+    "Opposite Greater Kailash Hospital": "Greater Kailash",
+    "Annapurna branch": "Annapurna",
+    "Lane near High Court": "High Court",
+    "Krishnapura Pul": "Krishnapura",
+    "Several branches": "",
+}
+
+
+def area_for(address):
+    head = address.split(",")[0].strip()  # "Sarafa, next to Samosa Corner" -> "Sarafa"
+    return AREA_ALIASES.get(head, head)
+
+
 # (name, area/address, note, [(dish, dish note), ...])
 SHOPS = [
     ("Prasiddha Kachori Bhandar", "Itwariya Bazar", "Famous for Bam Kachori. Cash only.", [("Bam Kachori", "The famous one")]),
@@ -64,7 +80,7 @@ def main():
     store = store_mod.Store()
     new = [
         {
-            "name": name, "country": COUNTRY, "city": CITY, "address": address, "lat": None, "lng": None,
+            "name": name, "country": COUNTRY, "city": CITY, "address": address, "area": area_for(address), "lat": None, "lng": None,
             "description": note, "dishes": [{"name": d, "description": dn, "price": ""} for d, dn in dishes],
         }
         for name, address, note, dishes in SHOPS

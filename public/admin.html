@@ -31,7 +31,11 @@
         </div>
         <datalist id="countries"></datalist>
         <datalist id="cities"></datalist>
-        <label>Address / area <input id="address" maxlength="250" placeholder="Street or neighbourhood"></label>
+        <div class="two">
+          <label>Area <input id="area" maxlength="80" list="areas" placeholder="e.g. Sarafa"></label>
+          <label>Address / landmark <input id="address" maxlength="250" placeholder="Street or landmark"></label>
+        </div>
+        <datalist id="areas"></datalist>
         <div class="two">
           <label>Latitude <input id="lat" type="number" step="any" min="-90" max="90" placeholder="22.7196"></label>
           <label>Longitude <input id="lng" type="number" step="any" min="-180" max="180" placeholder="75.8577"></label>

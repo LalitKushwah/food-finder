@@ -4,9 +4,13 @@ const statusEl = $('status');
 const headingEl = $('heading');
 const results = $('results');
 const searchInput = $('search');
+const viewList = $('view-list');
+const viewArea = $('view-area');
+const quickEl = $('quick');
 let userPos = null;
 let loadSeq = 0;
 let currentShops = []; // shops of the selected city, before search filtering
+let groupByArea = false; // layout: false = flat list, true = sections per area
 let shownKey = ''; // which country/city currentShops belongs to
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -188,13 +192,13 @@ const cityCombo = new Combo($('city-combo'), {
 cityCombo.disabled = true;
 
 function mapLink(s) {
-  const q = s.lat != null ? `${s.lat},${s.lng}` : `${s.name} ${s.address} ${s.city} ${s.country}`;
+  const q = s.lat != null ? `${s.lat},${s.lng}` : `${s.name} ${s.address || s.area} ${s.city} ${s.country}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
 }
 
 // Opens turn-by-turn directions; starts from the visitor's position when known, else from Maps' "your location".
 function directionsLink(s) {
-  const dest = s.lat != null ? `${s.lat},${s.lng}` : `${s.name} ${s.address} ${s.city} ${s.country}`;
+  const dest = s.lat != null ? `${s.lat},${s.lng}` : `${s.name} ${s.address || s.area} ${s.city} ${s.country}`;
   const p = new URLSearchParams({ api: '1', destination: dest, travelmode: 'driving' });
   if (userPos) p.set('origin', `${userPos.lat},${userPos.lng}`);
   return `https://www.google.com/maps/dir/?${p}`;
@@ -202,10 +206,12 @@ function directionsLink(s) {
 
 function emptyState(title, text) {
   const box = el('div', { className: 'empty' }, icon('search'), el('strong', { textContent: title }), text);
+  results.className = 'grid';
   results.replaceChildren(box);
 }
 
 function showSkeleton() {
+  results.className = 'grid';
   results.replaceChildren(...Array.from({ length: 4 }, () => el('div', { className: 'card skeleton', ariaHidden: 'true' })));
 }
 
@@ -231,29 +237,34 @@ function matches(s, tokens) {
   return tokens.every((t) => name.includes(t) || dishes.some((d) => d.includes(t)));
 }
 
-function renderShop(s, tokens = []) {
-  const head = el('div', { className: 'card-head' }, el('h3', {}, highlight(s.name, tokens)));
-  if (s.distanceKm != null) head.append(el('span', { className: 'badge', textContent: `${s.distanceKm} km` }));
-  const card = el('article', { className: 'card shop' }, head);
+function renderShop(s, tokens = [], i = 0) {
+  const avatar = el('div', { className: 'avatar', textContent: (s.name.match(/[\p{L}\p{N}]/u) || ['?'])[0].toUpperCase() });
+  avatar.setAttribute('aria-hidden', 'true');
 
-  if (s.address) {
-    card.append(
-      el('a', { className: 'address', href: mapLink(s), target: '_blank', rel: 'noopener noreferrer', title: 'Open in Google Maps' }, icon('pin'), s.address),
+  const title = el('div', { className: 'card-title' }, el('h3', {}, highlight(s.name, tokens)));
+  const place = s.address || s.area;
+  if (place) {
+    title.append(
+      el('a', { className: 'address', href: mapLink(s), target: '_blank', rel: 'noopener noreferrer', title: 'Open in Google Maps' }, icon('pin'), place),
     );
   }
+  const head = el('div', { className: 'card-head' }, avatar, title);
+  if (s.distanceKm != null) head.append(el('span', { className: 'badge', textContent: `${s.distanceKm} km` }));
+  const card = el('article', { className: 'card shop' }, head);
+  card.style.setProperty('--i', i);
+
   if (s.description) card.append(el('p', { className: 'note', textContent: s.description }));
 
   if (s.dishes.length) {
-    card.append(el('div', { className: 'dish-title', textContent: 'Try' }));
-    const ul = el('ul', { className: 'dishes' });
+    const menu = el('ul', { className: 'menu' });
     for (const d of s.dishes) {
-      const text = el('div', {}, el('div', { className: 'dish-name' }, highlight(d.name, tokens)));
-      if (d.description) text.append(el('div', { className: 'dish-desc', textContent: d.description }));
-      const li = el('li', { className: tokens.some((t) => d.name.toLowerCase().includes(t)) ? 'hit' : '' }, text);
-      if (d.price) li.append(el('span', { className: 'price', textContent: d.price }));
-      ul.append(li);
+      const row = el('div', { className: 'dish-row' }, el('span', { className: 'dish-name' }, highlight(d.name, tokens)));
+      if (d.price) row.append(el('span', { className: 'price', textContent: d.price }));
+      const li = el('li', { className: tokens.some((t) => d.name.toLowerCase().includes(t)) ? 'hit' : '' }, row);
+      if (d.description) li.append(el('div', { className: 'dish-desc', textContent: d.description }));
+      menu.append(li);
     }
-    card.append(ul);
+    card.append(menu);
   }
   card.append(
     el('div', { className: 'card-actions' },
@@ -264,8 +275,72 @@ function renderShop(s, tokens = []) {
   return card;
 }
 
-// Renders currentShops through the search box and updates the status line.
-function renderShops() {
+const OTHER_AREA = 'Other areas';
+
+// Groups shops by area. Areas are ordered nearest-first when we know the visitor's position, otherwise A–Z;
+// shops without an area go last. Shop order inside each area is preserved.
+function groupShops(shops) {
+  const byArea = new Map();
+  for (const s of shops) {
+    const key = s.area || '';
+    if (!byArea.has(key)) byArea.set(key, []);
+    byArea.get(key).push(s);
+  }
+  const nearest = (list) => Math.min(...list.map((s) => s.distanceKm ?? Infinity));
+  return [...byArea].sort(([a, la], [b, lb]) => {
+    if (!a !== !b) return a ? -1 : 1;
+    if (userPos && nearest(la) !== nearest(lb)) return nearest(la) - nearest(lb);
+    return a.localeCompare(b);
+  });
+}
+
+function syncView() {
+  viewList.setAttribute('aria-pressed', String(!groupByArea));
+  viewArea.setAttribute('aria-pressed', String(groupByArea));
+}
+
+// One-tap filters for the dishes that appear at the most shops in this city.
+function renderQuick() {
+  const counts = new Map();
+  for (const s of currentShops) for (const n of new Set(s.dishes.map((d) => d.name.trim()))) counts.set(n, (counts.get(n) || 0) + 1);
+  const top = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, 10);
+  quickEl.hidden = !top.length;
+  quickEl.replaceChildren(
+    el('span', { className: 'label', textContent: 'Popular' }),
+    ...top.map(([name, n]) => {
+      const b = el('button', { type: 'button', className: 'qchip' }, name, el('span', { className: 'n', textContent: n }));
+      b.dataset.q = name.toLowerCase();
+      b.addEventListener('click', () => {
+        searchInput.value = searchInput.value.trim().toLowerCase() === b.dataset.q ? '' : name;
+        renderShops();
+      });
+      return b;
+    }),
+  );
+}
+
+function syncQuick() {
+  const cur = searchInput.value.trim().toLowerCase();
+  for (const b of quickEl.querySelectorAll('.qchip')) b.setAttribute('aria-pressed', String(b.dataset.q === cur));
+}
+
+// Hero numbers describe the whole selected city, independent of the search box.
+function updateStats() {
+  const stats = $('stats');
+  stats.hidden = !currentShops.length;
+  quickEl.hidden = !currentShops.length;
+  if (!currentShops.length) return;
+  renderQuick();
+  const dishes = new Set(currentShops.flatMap((s) => s.dishes.map((d) => d.name.toLowerCase())));
+  const areas = new Set(currentShops.map((s) => s.area).filter(Boolean));
+  $('st-shops').textContent = currentShops.length;
+  $('st-areas').textContent = areas.size;
+  $('st-dishes').textContent = dishes.size;
+}
+
+// Renders currentShops through the search box and the layout toggle, and updates the status line.
+function renderShops(animate = false) {
+  syncQuick();
   const tokens = queryTokens();
   const total = currentShops.length;
   const order = userPos ? 'nearest first' : 'A–Z';
@@ -274,10 +349,28 @@ function renderShops() {
     return emptyState('No shops listed here yet', 'Check back soon.');
   }
   const shown = tokens.length ? currentShops.filter((s) => matches(s, tokens)) : currentShops;
-  if (!tokens.length) setStatus(`${total} shop${total === 1 ? '' : 's'} · ${order}`);
-  else setStatus(`${shown.length} of ${total} shop${total === 1 ? '' : 's'} match · ${order}`);
+  const groups = groupByArea ? groupShops(shown) : [];
+  const areas = groupByArea ? ` · ${groups.length} area${groups.length === 1 ? '' : 's'}` : '';
+  const plural = total === 1 ? '' : 's';
+  if (!tokens.length) setStatus(`${total} shop${plural}${areas} · ${order}`);
+  else setStatus(`${shown.length} of ${total} shop${plural} match${areas} · ${order}`);
   if (!shown.length) return emptyState('No matches', 'Try a different shop or dish name.');
-  results.replaceChildren(...shown.map((s) => renderShop(s, tokens)));
+
+  const motion = animate ? ' animate' : '';
+  if (!groupByArea) {
+    results.className = `grid${motion}`;
+    results.replaceChildren(...shown.map((s, i) => renderShop(s, tokens, i)));
+    return;
+  }
+  results.className = `groups${motion}`;
+  results.replaceChildren(
+    ...groups.map(([area, list]) =>
+      el('section', { className: 'group' },
+        el('h3', { className: 'group-head' }, area || OTHER_AREA, el('span', { className: 'count', textContent: `${list.length} shop${list.length === 1 ? '' : 's'}` })),
+        el('div', { className: 'grid' }, ...list.map((s, i) => renderShop(s, tokens, i))),
+      ),
+    ),
+  );
 }
 
 async function loadShops() {
@@ -289,7 +382,9 @@ async function loadShops() {
     setStatus('');
     results.replaceChildren();
     currentShops = [];
+    updateStats();
     searchInput.disabled = true;
+    viewList.disabled = viewArea.disabled = true;
     return;
   }
   const key = `${country}|${city}`;
@@ -308,7 +403,9 @@ async function loadShops() {
     shownKey = key;
     currentShops = shops;
     searchInput.disabled = false;
-    renderShops();
+    viewList.disabled = viewArea.disabled = false;
+    updateStats();
+    renderShops(true);
   } catch (e) {
     if (seq !== loadSeq) return;
     setStatus(e.message, true);
@@ -320,8 +417,10 @@ async function loadShops() {
 async function onCountryChange() {
   loadSeq++;
   currentShops = [];
+  updateStats();
   searchInput.value = '';
   searchInput.disabled = true;
+  viewList.disabled = viewArea.disabled = true;
   headingEl.textContent = '';
   setStatus('');
   cityCombo.setOptions([]);
@@ -340,7 +439,26 @@ async function onCountryChange() {
   }
 }
 
-searchInput.addEventListener('input', renderShops);
+function setView(byArea) {
+  groupByArea = byArea;
+  try {
+    localStorage.setItem('groupByArea', byArea ? '1' : '0');
+  } catch (e) {
+    /* storage unavailable: the choice just won't persist */
+  }
+  syncView();
+  renderShops();
+}
+viewList.addEventListener('click', () => setView(false));
+viewArea.addEventListener('click', () => setView(true));
+try {
+  groupByArea = localStorage.getItem('groupByArea') === '1';
+} catch (e) {
+  groupByArea = false;
+}
+syncView();
+
+searchInput.addEventListener('input', () => renderShops());
 searchInput.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && searchInput.value) {
     searchInput.value = '';

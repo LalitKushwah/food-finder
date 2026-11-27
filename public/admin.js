@@ -50,6 +50,7 @@ function startEdit(s) {
   $('country').value = s.country;
   $('city').value = s.city;
   $('address').value = s.address;
+  $('area').value = s.area || '';
   $('lat').value = s.lat ?? '';
   $('lng').value = s.lng ?? '';
   $('description').value = s.description;
@@ -65,8 +66,10 @@ function startEdit(s) {
 function refreshSuggestions() {
   const countries = [...new Set(shops.map((s) => s.country))];
   const cities = [...new Set(shops.map((s) => s.city))];
+  const areas = [...new Set(shops.map((s) => s.area).filter(Boolean))].sort();
   $('countries').replaceChildren(...countries.map((v) => el('option', { value: v })));
   $('cities').replaceChildren(...cities.map((v) => el('option', { value: v })));
+  $('areas').replaceChildren(...areas.map((v) => el('option', { value: v })));
 }
 
 let toastTimer;
@@ -111,7 +114,7 @@ function renderList() {
         toast(e.message);
       }
     });
-    const place = `${s.city}, ${s.country}${s.address ? ' · ' + s.address : ''}`;
+    const place = [`${s.city}, ${s.country}`, s.area, s.address && s.address !== s.area ? s.address : ''].filter(Boolean).join(' · ');
     const chips = el('div', { className: 'chips' });
     if (s.dishes.length) for (const d of s.dishes) chips.append(el('span', { className: 'chip', textContent: d.name }));
     else chips.append(el('span', { className: 'chip', textContent: 'No dishes' }));
@@ -141,6 +144,7 @@ form.addEventListener('submit', async (e) => {
     country: $('country').value,
     city: $('city').value,
     address: $('address').value,
+    area: $('area').value,
     lat: $('lat').value,
     lng: $('lng').value,
     description: $('description').value,

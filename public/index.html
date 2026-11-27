@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Discover famous local food shops and the dishes to try, by country and city.">
+  <meta name="theme-color" content="#fafafa">
   <title>Food Finder</title>
   <link rel="stylesheet" href="/style.css">
 </head>
@@ -22,11 +23,22 @@
 
   <main class="wrap">
     <section class="hero">
-      <h1>Find the dishes a city is famous for.</h1>
-      <p>Pick a country and city to see local favourites, what to order, and how far each spot is from you.</p>
+      <span class="eyebrow"><i></i>City food guide</span>
+      <h1>Find the dishes a city is <span class="grad">famous</span> for.</h1>
+      <p class="lede">Pick a city to see local favourites, what to order at each, and how far every spot is from you.</p>
+      <div class="stats" id="stats" hidden>
+        <span><b id="st-shops">0</b> places</span>
+        <span><b id="st-areas">0</b> areas</span>
+        <span><b id="st-dishes">0</b> dishes</span>
+      </div>
     </section>
 
-    <section class="panel" aria-label="Filters">
+    <section class="panel" aria-label="Search and filters">
+      <div class="search">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
+        <input id="search" type="search" placeholder="Search shops or dishes, e.g. samosa" aria-label="Search shops by name or dish" autocomplete="off" disabled>
+      </div>
+      <div id="quick" class="quick" hidden></div>
       <div class="filters">
         <div class="field">
           <label for="country">Country</label>
@@ -38,18 +50,20 @@
         </div>
         <button id="locate" disabled title="Sort shops by distance from you">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg>
-          Sort by distance
+          Near me
         </button>
-      </div>
-      <div class="search">
-        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 21l-4.3-4.3M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/></svg>
-        <input id="search" type="search" placeholder="Search by shop or dish, e.g. samosa" aria-label="Search shops by name or dish" autocomplete="off" disabled>
       </div>
     </section>
 
     <div class="results-head">
       <h2 id="heading"></h2>
-      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <div class="head-right">
+        <div id="status" class="status" role="status" aria-live="polite"></div>
+        <div class="seg" role="group" aria-label="Layout">
+          <button type="button" id="view-list" disabled>All shops</button>
+          <button type="button" id="view-area" disabled>By area</button>
+        </div>
+      </div>
     </div>
     <div id="results" class="grid"></div>
   </main>
